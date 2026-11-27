@@ -216,6 +216,50 @@ label {
   opacity: 0;
 }
 
+// Cambio de página (ver router/pageTransition.ts). El header queda quieto
+// con su propio nombre; el resto de la página sale con un fundido corto y la
+// nueva entra subiendo apenas, como un documento que se reemplaza.
+.header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.22s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+// El header es igual en todas las páginas: sin fundido para que no parpadee
+::view-transition-group(site-header),
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@include reduced-motion {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @include reduced-motion {
   *,
   *::before,

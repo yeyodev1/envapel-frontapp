@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { site } from '@/config/site'
 import { useUserStore } from '@/stores/user'
 import HomeView from '@/views/HomeView.vue'
+import { installPageTransition } from './pageTransition'
 
 const homeTitle = `${site.name} | ${site.tagline}`
 
@@ -128,5 +129,7 @@ router.afterEach((to) => {
   if (!title || title === homeTitle) document.title = homeTitle
   else document.title = `${title} | ${site.name}`
 })
+
+installPageTransition(router)
 
 export default router
