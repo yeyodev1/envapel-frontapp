@@ -40,6 +40,7 @@ export const site = {
 
   // Navegación principal: una página por sección, como pidió el cliente.
   nav: [
+    { label: 'Inicio', to: '/' },
     { label: 'Productos', to: '/productos' },
     { label: 'Aplicaciones', to: '/aplicaciones' },
     { label: 'Quiénes somos', to: '/nosotros' },
@@ -54,24 +55,38 @@ export const site = {
     { label: 'Inocuidad FSSC 22000 v6', to: '/inocuidad' },
   ],
 
+  // Copy de la maqueta que Lenin armó y aprobó (20 oct 2026).
   hero: {
-    eyebrow: 'Fabricamos en Durán, Ecuador',
-    title: 'Sacos de papel multicapa que aguantan lo que tu producto pesa.',
-    text: 'Diseñamos y fabricamos sacos industriales de papel extensible 100 % virgen para la agroindustria, los alimentos, la construcción y las marcas que están creciendo: desde fertilizantes y harinas hasta carbón y arena para gatos.',
-    primary: 'Cotizar mi saco',
-    secondary: 'Ver nuestros sacos',
-    stats: [
-      { value: '8', unit: 'años', label: 'fabricando en Ecuador' },
-      { value: 'FSSC', unit: '22000 v6', label: 'certificados por SGS' },
-      { value: '100 %', unit: 'virgen', label: 'papel extensible' },
-      { value: 'Todo', unit: 'el país', label: 'cobertura de despacho' },
+    eyebrow: 'Fabricamos en Ecuador',
+    title: ['Fabricación ecuatoriana.', 'Sacos para cada industria.'],
+    text: 'En Envapel desarrollamos y fabricamos sacos de papel multicapa para las exigencias de la construcción, los alimentos, el sector químico y la industria en general. Trabajamos con papel extensible 100 % virgen, fabricación en Ecuador, asesoría técnica y atención directa para cada proyecto.',
+    primary: 'Conocer nuestros sacos',
+    secondary: 'Solicitar asesoría técnica',
+    slides: [
+      { src: '/images/sacos-paletizados.webp', alt: 'Sacos de papel kraft apilados sobre pallets', caption: 'Sacos industriales para su operación.', tag: 'Sacos industriales' },
+      { src: '/images/maquina-fondo-industrial.webp', alt: 'Máquina de fabricación de sacos de papel', caption: 'Tecnología para fabricar sacos.', tag: 'Producción' },
+      { src: '/images/bobinas.webp', alt: 'Bobinas de papel kraft', caption: 'Del papel al empaque industrial.', tag: 'Materia prima' },
+      { src: '/images/sacos-corporativos.webp', alt: 'Sacos multicapa Envapel en papel kraft y blanco', caption: 'Sacos de papel multicapa.', tag: 'Empaques' },
+    ],
+    band: ['Fabricación nacional', '8 años de experiencia', 'Papel extensible 100 % virgen', 'Certificación FSSC 22000 v6'],
+  },
+
+  // "Respaldo de fábrica": los cuatro pilares de la maqueta.
+  backing: {
+    eyebrow: 'Respaldo de fábrica',
+    title: 'Especialización que se refleja en cada saco.',
+    items: [
+      { icon: 'cubes', tag: 'Materiales', title: 'Papel extensible 100 % virgen', text: 'Trabajamos con papel extensible de fibra 100 % virgen. Definimos capas y gramajes según los requisitos de cada saco industrial.' },
+      { icon: 'pen', tag: 'Impresión', title: 'Identidad en cada saco', text: 'Personalización de marca e información del producto, con revisión del arte antes de fabricar.' },
+      { icon: 'location-dot', tag: 'Ubicación', title: 'Fabricamos en Durán', text: 'Planta en el km 7,5 vía Durán–Tambo, Guayas. Fabricación nacional y atención a clientes en todo el Ecuador.' },
+      { icon: 'leaf', tag: 'Compromiso', title: 'Sostenibilidad', text: 'Optimizamos la estructura del empaque. La reciclabilidad depende de su composición y de la gestión local de residuos.' },
     ],
   },
 
   products: {
-    eyebrow: 'Catálogo',
-    title: 'Un saco para cada forma de llenar',
-    text: 'Elegimos la construcción según cómo envasas: por válvula con máquina, o por boca abierta para cerrar con costura o pegado. Todo se fabrica a la medida de tu producto.',
+    eyebrow: 'Soluciones que fabricamos',
+    title: 'Un empaque desarrollado para su operación.',
+    text: 'La esencia de Envapel está en transformar el papel en una solución industrial a medida: estructura multicapa, fondo pegado e impresión personalizada, con atención a clientes en todo el Ecuador.',
   },
 
   cert: {
@@ -221,7 +236,7 @@ export const site = {
     empty: 'Todavía no hay productos. Crea el primero.',
     newProduct: 'Nuevo producto',
     imageHelp:
-      'Foto del saco en JPG o PNG, de hasta 10 MB. Sin foto, la web muestra el dibujo del saco.',
+      'Foto del saco en JPG o PNG, de hasta 10 MB. Sin foto, la web usa la foto de referencia del tipo de saco.',
     deleteConfirm: '¿Eliminar este producto? Esta acción no se puede deshacer.',
   },
 } as const

@@ -28,7 +28,7 @@ import CtaBand from '@/components/shared/CtaBand.vue'
         </div>
         <figure class="about__photo">
           <img
-            src="/images/sacos-paletizados.png"
+            src="/images/sacos-paletizados.webp"
             alt="Sacos de papel kraft apilados sobre pallets"
             loading="lazy"
             decoding="async"

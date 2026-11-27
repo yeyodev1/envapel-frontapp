@@ -1,40 +1,31 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { site, whatsappLink } from '@/config/site'
+import { detailFor } from '@/config/catalog'
 import { useCatalog } from '@/composables/useCatalog'
-import { useReveal } from '@/composables/useReveal'
-import SackGlyph from './SackGlyph.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
 const { products } = useCatalog()
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 </script>
 
 <template>
-  <section id="productos" ref="root" class="products">
+  <section id="productos" class="products">
     <div class="products__inner">
-      <header class="section-head" data-reveal>
+      <header class="section-head">
         <p class="section-head__eyebrow">{{ site.products.eyebrow }}</p>
         <h2 class="section-head__title">{{ site.products.title }}</h2>
         <p class="section-head__text">{{ site.products.text }}</p>
       </header>
 
       <div class="products__list">
-        <article v-for="(p, i) in products" :key="p.slug" class="card" data-reveal="card">
+        <article v-for="p in products" :key="p.slug" class="card">
           <div class="card__visual">
-            <span class="card__index">0{{ i + 1 }}</span>
             <img
-              v-if="p.image?.url"
-              :src="p.image.url"
+              :src="p.image?.url || detailFor(p.slug)?.image || '/images/sacos-corporativos.webp'"
               :alt="p.name"
               class="card__photo"
               loading="lazy"
               decoding="async"
             />
-            <div v-else class="card__glyph">
-              <SackGlyph :kind="p.kind" :square="p.square" />
-            </div>
           </div>
           <div class="card__body">
             <h3 class="card__title">{{ p.name }}</h3>
@@ -82,37 +73,19 @@ useReveal(root)
   overflow: hidden;
   @include transition(transform, box-shadow, border-color);
 
+  border-top: 3px solid $forest;
+
   &:hover {
-    transform: translateY(-4px);
     box-shadow: $shadow-md;
-    border-color: $line-strong;
   }
 
   &__visual {
     position: relative;
     @include flex(row, center, center);
-    height: 15rem;
-    background-color: $sand;
-    background-image:
-      linear-gradient(rgba($kraft, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba($kraft, 0.12) 1px, transparent 1px);
-    background-size: 20px 20px;
+    height: 16rem;
+    background: $sand;
     border-bottom: 1px solid $line;
-  }
-
-  &__index {
-    position: absolute;
-    top: 1rem;
-    left: 1.1rem;
-    font-family: $font-mono;
-    font-size: $text-xs;
-    color: $kraft-deep;
-  }
-
-  &__glyph {
-    width: 7.5rem;
-    height: 9.5rem;
-    @include transition(transform);
+    overflow: hidden;
   }
 
   &__photo {
@@ -121,9 +94,6 @@ useReveal(root)
     object-fit: cover;
   }
 
-  &:hover &__glyph {
-    transform: translateY(-6px) rotate(-2deg);
-  }
 
   &__body {
     @include flex(column, flex-start, flex-start, 0.75rem);
@@ -146,11 +116,9 @@ useReveal(root)
     list-style: none;
 
     li {
-      font-family: $font-mono;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       padding: 0.25rem 0.6rem;
-      border: 1px solid $line;
-      border-radius: $radius-pill;
+      background: $sand;
       color: $ink-soft;
     }
   }

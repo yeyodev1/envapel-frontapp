@@ -183,7 +183,8 @@ export const productDetails: ProductDetail[] = [
       'Harinas y alimentos al detal',
       'Presentaciones de consumo de 2 a 25 kg',
     ],
-    imageAlt: 'Saco de papel de fondo cuadrado parado en percha',
+    image: '/images/sacos-corporativos.webp',
+    imageAlt: 'Sacos de papel multicapa de fondo cuadrado con marca impresa',
   },
 ]
 

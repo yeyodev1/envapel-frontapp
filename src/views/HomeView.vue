@@ -1,23 +1,23 @@
 <script setup lang="ts">
-// El inicio presenta y deriva: el detalle vive en las páginas de cada sección
+// Mismo orden que la maqueta del cliente. El inicio presenta y deriva: el detalle vive en las páginas de cada sección
 // (productos, aplicaciones, características, inocuidad, nosotros, contacto).
 import HeroSection from '@/components/home/HeroSection.vue'
 import ProductsSection from '@/components/home/ProductsSection.vue'
 import CertSection from '@/components/home/CertSection.vue'
-import IndustriesSection from '@/components/home/IndustriesSection.vue'
+import BackingSection from '@/components/home/BackingSection.vue'
 import CtaBand from '@/components/shared/CtaBand.vue'
 </script>
 
 <template>
   <div class="home">
     <HeroSection />
-    <ProductsSection />
     <CertSection />
-    <IndustriesSection />
+    <ProductsSection />
+    <BackingSection />
     <CtaBand
-      eyebrow="Hablemos de tu próximo empaque"
-      title="Tu producto, nuestra especialidad."
-      text="Comparte los requisitos de tu operación y te ayudamos a definir la estructura y presentación del saco."
+      eyebrow="Hablemos de su próximo empaque"
+      title="Su producto. Nuestra especialidad."
+      text="Comparta los requisitos de su operación. Nuestro equipo le ayudará a definir la estructura y presentación del saco."
       label="Solicitar cotización"
     />
   </div>
