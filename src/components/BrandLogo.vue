@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// Logotipo oficial que entregó el cliente (PNG del paquete Envapel_HTML).
+// Logotipo oficial que entregó el cliente (PNG del paquete Envapel_HTML, sin el margen blanco).
 // Sobre fondos oscuros va dentro de una placa blanca para respetar sus colores.
 withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' })
 </script>
 
 <template>
   <span class="logo" :class="`logo--${tone}`">
-    <img class="logo__img" src="/images/envapel-logo.png" alt="Envapel" width="398" height="240" />
+    <img class="logo__img" src="/images/envapel-logo.png" alt="Envapel" width="246" height="182" />
   </span>
 </template>
 
@@ -16,7 +16,8 @@ withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' })
 
   &__img {
     width: auto;
-    height: 3rem;
+    // PNG recortado a su contenido (246×182): a 64 px de alto sigue nítido en retina
+    height: 3.25rem;
 
     @include from('lg') {
       height: 4rem;
@@ -24,7 +25,7 @@ withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' })
   }
 
   &--light {
-    padding: 0.4rem 0.7rem;
+    padding: 0.75rem 1rem;
     background: #fff;
   }
 }
