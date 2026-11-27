@@ -47,7 +47,8 @@ h2,
 h3,
 h4 {
   font-family: $font-display;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -123,9 +124,8 @@ label {
   font-family: $font-principal;
   font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 0.85rem 1.8rem;
-  border-radius: $radius-pill;
+  padding: 0.95rem 1.6rem;
+  border-radius: 0;
   @include transition;
 
   // En móvil no hay hover: el toque se confirma con un leve hundimiento.
@@ -242,12 +242,6 @@ label {
     @include eyebrow;
     @include flex(row, center, flex-start, 0.6rem);
 
-    &::before {
-      content: '';
-      width: 1.6rem;
-      height: 1px;
-      background: currentColor;
-    }
   }
 
   &__title {
@@ -278,18 +272,5 @@ label {
   &:hover {
     background: $paper;
     color: $ink;
-  }
-}
-
-// Estado inicial de los elementos que entran con scroll (ver useReveal)
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(48px);
-}
-
-// Con movimiento reducido solo hay fundido (useReveal), sin desplazamiento.
-@include reduced-motion {
-  [data-reveal] {
-    transform: none;
   }
 }

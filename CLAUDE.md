@@ -38,8 +38,8 @@ Por eso `index.scss` solo puede contener cosas que **no emiten CSS**: variables,
 funciones y mixins. Un solo selector ahí se duplica en el CSS de todos los componentes.
 
 Todo lo que emite CSS (reset, `html`/`body`, custom properties, `.btn`, transiciones) va en
-`global.scss`, importado una única vez desde `main.ts`. Las fuentes se cargan con `<link>`
-en `index.html`.
+`global.scss`, importado una única vez desde `main.ts`. Tipografía: Arial del sistema
+(como la maqueta del cliente), sin fuentes web.
 
 En componentes: `$ink`, `$accent`, `@include from('md')`, `@include container` — sin `@use`.
 

@@ -154,10 +154,6 @@ function quote() {
     padding: 3rem;
     border-radius: $radius-lg;
     background-color: $sand;
-    background-image:
-      linear-gradient(rgba($kraft, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba($kraft, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
 
     svg {
       max-width: 15rem;

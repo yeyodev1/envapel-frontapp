@@ -98,8 +98,8 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid transparent;
-  @include transition(background-color, border-color);
+  background: #fff;
+  border-bottom: 1px solid $line;
 
   // El blur va en un pseudo-elemento: backdrop-filter en el header lo vuelve
   // el contenedor del menú móvil (position: fixed) y el menú queda recortado.
@@ -108,24 +108,17 @@ onBeforeUnmount(() => {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: rgba($paper, 0.9);
-    backdrop-filter: blur(12px);
-    opacity: 0;
-    @include transition(opacity);
-  }
-
-  &--scrolled {
-    border-color: $line;
-
-    &::before {
-      opacity: 1;
-    }
+    background: #fff;
   }
 
   &__inner {
     @include container(1240px);
     @include flex(row, center, space-between, 1rem);
-    height: 4.25rem;
+    height: 5rem;
+
+    @include from('lg') {
+      height: 6rem;
+    }
   }
 
   // En móvil el panel siempre existe pero arranca oculto: lo muestra la línea
@@ -133,7 +126,7 @@ onBeforeUnmount(() => {
   &__nav {
     @include flex(column, stretch, flex-start, 0.25rem);
     position: fixed;
-    inset: 4.25rem 0 0;
+    inset: 5rem 0 0;
     background: $paper;
     padding: 1.5rem 1.25rem;
     z-index: 90;
@@ -153,10 +146,13 @@ onBeforeUnmount(() => {
     font-weight: 500;
     color: $ink-soft;
     padding: 0.5rem 0;
-    @include transition(color);
+    border-bottom: 2px solid transparent;
+    @include transition(color, border-color);
 
-    &:hover {
+    &:hover,
+    &.router-link-exact-active {
       color: $forest;
+      border-bottom-color: $forest;
     }
 
     @include until('lg') {

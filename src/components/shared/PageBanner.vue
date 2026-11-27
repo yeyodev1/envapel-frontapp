@@ -20,12 +20,7 @@ defineProps<{
 
 <style scoped lang="scss">
 .banner {
-  // misma cuadrícula de plano técnico del hero, para dar continuidad
-  background-color: $paper;
-  background-image:
-    linear-gradient(rgba($kraft, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba($kraft, 0.09) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background: $sand;
   border-bottom: 1px solid $line;
 
   &__inner {
@@ -40,14 +35,6 @@ defineProps<{
 
   &__eyebrow {
     @include eyebrow;
-    @include flex(row, center, flex-start, 0.6rem);
-
-    &::before {
-      content: '';
-      width: 1.6rem;
-      height: 1px;
-      background: currentColor;
-    }
   }
 
   &__title {

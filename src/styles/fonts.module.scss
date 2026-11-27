@@ -1,10 +1,8 @@
-// Solo variables. Las fuentes se cargan con <link> en index.html: este archivo
-// se inyecta en cada SFC vía vite.config.ts, así que no debe emitir CSS.
-
-// Serif editorial que conversa con el wordmark del logo
-$font-display: 'Fraunces', Georgia, serif;
-// Sans técnica para lectura y una mono para fichas, cotas y planos
-$font-principal: 'IBM Plex Sans', system-ui, sans-serif;
-$font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+// Solo variables: este archivo se inyecta en cada SFC vía vite.config.ts.
+// Una sola familia de sistema, como la maqueta que entregó el cliente: sin
+// serif editorial ni monoespaciada, que le daban al sitio cara de plantilla.
+$font-principal: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+$font-display: $font-principal;
+$font-mono: $font-principal;
 $font-secondary: $font-principal;
 $font-body: $font-principal;

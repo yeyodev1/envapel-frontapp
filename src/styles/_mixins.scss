@@ -64,7 +64,7 @@ $breakpoints: (
 @mixin card {
   background: $surface;
   border: 1px solid $line;
-  border-radius: 14px;
+  border-radius: 0;
 }
 
 // Acepta varias propiedades: @include transition(color, transform)

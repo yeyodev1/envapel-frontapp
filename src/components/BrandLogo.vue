@@ -1,43 +1,31 @@
 <script setup lang="ts">
-// Isotipo oficial (hoja + capas de papel) y wordmark en texto mientras llega
-// el vector oficial del logotipo completo.
+// Logotipo oficial que entregó el cliente (PNG del paquete Envapel_HTML).
+// Sobre fondos oscuros va dentro de una placa blanca para respetar sus colores.
 withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' })
 </script>
 
 <template>
   <span class="logo" :class="`logo--${tone}`">
-    <img class="logo__mark" src="/favicon.svg" alt="" width="44" height="30" />
-    <span class="logo__word">Envapel</span>
+    <img class="logo__img" src="/images/envapel-logo.png" alt="Envapel" width="398" height="240" />
   </span>
 </template>
 
 <style scoped lang="scss">
 .logo {
-  @include flex(row, center, flex-start, 0.55rem);
+  display: inline-flex;
 
-  &__mark {
-    width: 2.6rem;
-    height: auto;
+  &__img {
+    width: auto;
+    height: 3rem;
+
+    @include from('lg') {
+      height: 4rem;
+    }
   }
 
-  &__word {
-    font-family: $font-display;
-    font-size: 1.55rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    color: $ink;
-  }
-
-  &--light &__word {
-    color: $paper;
-  }
-
-  &--light &__mark {
-    width: 3rem;
-    padding: 0.3rem 0.35rem;
-    background: $paper;
-    border-radius: 10px;
+  &--light {
+    padding: 0.4rem 0.7rem;
+    background: #fff;
   }
 }
 </style>

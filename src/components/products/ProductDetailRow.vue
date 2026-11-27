@@ -119,10 +119,6 @@ function quote() {
     border-radius: $radius-lg;
     overflow: hidden;
     background-color: $sand;
-    background-image:
-      linear-gradient(rgba($kraft, 0.12) 1px, transparent 1px),
-      linear-gradient(90deg, rgba($kraft, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
 
     img {
       width: 100%;

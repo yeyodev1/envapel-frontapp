@@ -4,29 +4,29 @@
 @use 'sass:color';
 
 // Marca
-$forest: #0b4a33; // verde profundo del logo
-$forest-mid: #1b855e; // verde claro del degradado del logo
-$forest-deep: #06301f;
+$forest: #0c5540; // verde profundo del logo
+$forest-mid: #1f7a5a; // verde claro del degradado del logo
+$forest-deep: #083c2e;
 $kraft: #a6846b; // capas de papel del logo
-$kraft-deep: #7a5c45; // kraft legible sobre fondos claros
-$kraft-soft: #e9dfd2;
+$kraft-deep: #0c5540; // kraft legible sobre fondos claros
+$kraft-soft: #f5f6f3;
 
 // Acento = el verde, que es el que lleva a la acción
 $accent: $forest;
 $accent-deep: $forest-deep;
 $accent-soft: color.mix($forest-mid, #ffffff, 14%);
 
-// Superficies: papel claro, no blanco hospital
-$paper: #f7f3ec; // fondo base
-$surface: #fffdf9; // superficies elevadas
-$sand: #efe7db; // bloques suaves
-$line: #e2d8ca; // bordes
-$line-strong: #cbbba6;
+// Superficies: blanco corporativo, como la maqueta que aprobó el cliente
+$paper: #ffffff; // fondo base
+$surface: #ffffff; // superficies elevadas
+$sand: #f5f6f3; // bloques suaves
+$line: #dce2db; // bordes
+$line-strong: #b9c3bb;
 
 // Texto
-$ink: #22201c; // carbón del logotipo
-$ink-soft: #4d4842;
-$ink-muted: #857d73;
+$ink: #242b27; // carbón del logotipo
+$ink-soft: #46514b;
+$ink-muted: #627069;
 
 $overlay: rgba(#14110d, 0.6);
 
@@ -52,11 +52,7 @@ $white: $surface;
 $text-light: $surface;
 $text-secondary: $ink-soft;
 
-// Sombras cálidas, teñidas de kraft
-$shadow-sm:
-  0 1px 2px rgba(#3b2c1f, 0.05),
-  0 4px 12px rgba(#3b2c1f, 0.05);
-$shadow-md:
-  0 2px 6px rgba(#3b2c1f, 0.06),
-  0 18px 40px rgba(#3b2c1f, 0.1);
-$shadow-lg: 0 30px 70px rgba(#3b2c1f, 0.18);
+// Sombras sobrias: el sitio es corporativo, casi plano
+$shadow-sm: 0 1px 2px rgba(#000, 0.06);
+$shadow-md: 0 6px 18px rgba(#000, 0.08);
+$shadow-lg: 0 16px 40px rgba(#000, 0.12);

@@ -1,16 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { site } from '@/config/site'
-import { useReveal } from '@/composables/useReveal'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 </script>
 
 <template>
-  <section ref="root" class="cert">
-    <div class="cert__inner" data-reveal>
+  <section class="cert">
+    <div class="cert__inner">
       <div class="cert__mark" aria-hidden="true">
         <BaseIcon name="shield" />
         <BaseIcon name="check" class="cert__check" />
@@ -20,7 +16,7 @@ useReveal(root)
         <h2 class="cert__title">{{ site.cert.title }}</h2>
         <p class="cert__text">{{ site.cert.text }}</p>
       </div>
-      <RouterLink to="/inocuidad" class="btn btn--ghost cert__btn">
+      <RouterLink to="/inocuidad" class="btn btn--primary cert__btn">
         {{ site.cert.cta }} <BaseIcon name="arrow-right" />
       </RouterLink>
     </div>
@@ -29,22 +25,18 @@ useReveal(root)
 
 <style scoped lang="scss">
 .cert {
-  padding-block: 0 $space-section;
+  background: #eef3ef;
+  border-bottom: 1px solid $line;
 
   &__inner {
     @include container(1240px);
     @include flex(column, flex-start, flex-start, 1.5rem);
-    position: relative;
-    border: 1px solid $line-strong;
-    border-radius: $radius-lg;
-    background: $surface;
-    padding: 2.25rem 2rem;
+    padding-block: 2.25rem;
 
     @include from('lg') {
       flex-direction: row;
       align-items: center;
       gap: 2.5rem;
-      padding: 2.75rem 3rem;
     }
   }
 
@@ -54,10 +46,8 @@ useReveal(root)
     flex-shrink: 0;
     width: 4.5rem;
     height: 4.5rem;
-    border-radius: 50%;
-    background: rgba($forest, 0.08);
     color: $forest;
-    font-size: 2rem;
+    font-size: 3rem;
   }
 
   &__check {
