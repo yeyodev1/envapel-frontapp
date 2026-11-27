@@ -43,7 +43,6 @@ onBeforeUnmount(() => window.clearInterval(timer))
         :alt="s.alt"
         class="hero__img"
         :class="{ 'is-active': i === current }"
-        :loading="i === 0 ? 'eager' : 'lazy'"
         :fetchpriority="i === 0 ? 'high' : 'auto'"
         :aria-hidden="i !== current"
       />
