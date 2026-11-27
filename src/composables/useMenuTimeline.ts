@@ -27,25 +27,27 @@ export function useMenuTimeline(root: Ref<HTMLElement | null>, open: Ref<boolean
       if (reduce) {
         tl.fromTo('.header__nav', { opacity: 0 }, { opacity: 1, duration: 0.3 })
       } else {
+        // Cortina verde que baja desde el header
         tl.fromTo(
           '.header__nav',
-          { clipPath: 'circle(0% at 100% 0%)' },
-          { clipPath: 'circle(150% at 100% 0%)', duration: 0.7, ease: 'power3.inOut' },
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power3.inOut' },
         )
           // fromTo con valores finales explícitos: from() lee el estado final del DOM
           // al crearse, y la transición CSS de .btn le hacía leer opacity 0.
           .fromTo(
             '.header__link',
-            { x: 40, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: 'expo.out' },
-            '-=0.35',
+            { y: 28, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'expo.out' },
+            '-=0.3',
           )
           .fromTo(
             '.header__cta',
             { y: 24, scale: 0.9, opacity: 0 },
             { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)' },
-            '-=0.35',
+            '-=0.4',
           )
+          .fromTo('.header__meta', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3')
       }
 
       // Hamburguesa → X en paralelo con el panel

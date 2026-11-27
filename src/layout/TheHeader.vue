@@ -62,8 +62,15 @@ onBeforeUnmount(() => {
       </RouterLink>
 
       <nav id="menu-principal" class="header__nav" aria-label="Principal">
-        <RouterLink v-for="link in site.nav" :key="link.to" :to="link.to" class="header__link">
+        <RouterLink
+          v-for="(link, i) in site.nav"
+          :key="link.to"
+          :to="link.to"
+          class="header__link"
+        >
+          <span class="header__num" aria-hidden="true">0{{ i + 1 }}</span>
           {{ link.label }}
+          <BaseIcon name="arrow-right" class="header__arrow" />
         </RouterLink>
         <a
           :href="whatsappLink()"
@@ -73,6 +80,12 @@ onBeforeUnmount(() => {
         >
           <BaseIcon name="whatsapp" /> Cotizar
         </a>
+        <!-- Solo en el menú móvil: el contacto a mano sin bajar al footer -->
+        <div class="header__meta">
+          <a :href="`mailto:${site.email}`"><BaseIcon name="envelope" /> {{ site.email }}</a>
+          <p><BaseIcon name="location-dot" /> {{ site.address.plant }}</p>
+          <p class="header__slogan">{{ site.slogan }}</p>
+        </div>
       </nav>
 
       <button
@@ -127,8 +140,9 @@ onBeforeUnmount(() => {
     @include flex(column, stretch, flex-start, 0.25rem);
     position: fixed;
     inset: 5rem 0 0;
-    background: $paper;
-    padding: 1.5rem 1.25rem;
+    background: $forest;
+    padding: 1rem 1.25rem 2rem;
+    overflow-y: auto;
     z-index: 90;
     visibility: hidden;
 
@@ -156,12 +170,68 @@ onBeforeUnmount(() => {
     }
 
     @include until('lg') {
-      font-family: $font-display;
-      font-size: $text-xl;
-      color: $ink;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid $line;
+      @include flex(row, baseline, flex-start, 0.9rem);
+      font-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(#fff, 0.14);
+
+      &:hover,
+      &.router-link-exact-active {
+        color: #fff;
+        border-bottom-color: rgba(#fff, 0.14);
+      }
+
+      &.router-link-exact-active .header__num {
+        color: #fff;
+      }
     }
+  }
+
+  &__num {
+    font-size: $text-xs;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: rgba(#fff, 0.5);
+
+    @include from('lg') {
+      display: none;
+    }
+  }
+
+  &__arrow {
+    margin-left: auto;
+    font-size: 1rem;
+    align-self: center;
+    color: rgba(#fff, 0.6);
+
+    @include from('lg') {
+      display: none;
+    }
+  }
+
+  &__meta {
+    @include flex(column, flex-start, flex-start, 0.6rem);
+    margin-top: 1.75rem;
+    font-size: $text-sm;
+    color: rgba(#fff, 0.75);
+
+    a,
+    p {
+      @include flex(row, center, flex-start, 0.6rem);
+    }
+
+    @include from('lg') {
+      display: none;
+    }
+  }
+
+  &__slogan {
+    margin-top: 0.75rem;
+    font-style: italic;
+    color: rgba(#fff, 0.5);
   }
 
   &__cta {
@@ -169,8 +239,11 @@ onBeforeUnmount(() => {
 
     // En el menú móvil lo anima GSAP; la transición CSS de .btn lo frenaría.
     @include until('lg') {
-      margin-top: 1.25rem;
-      padding: 1rem;
+      margin-top: 1.75rem;
+      padding: 1.1rem;
+      background: #fff;
+      color: $forest;
+      font-size: 1rem;
       transition: none;
     }
   }
