@@ -2,11 +2,8 @@
 import { computed, ref } from 'vue'
 import { site } from '@/config/site'
 import { layers } from '@/config/catalog'
-import { useReveal } from '@/composables/useReveal'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 
 const activeId = ref(layers[0]!.id)
 const active = computed(() => layers.find((l) => l.id === activeId.value) ?? layers[0]!)
@@ -25,9 +22,9 @@ function sheetY(index: number) {
 </script>
 
 <template>
-  <section id="anatomia" ref="root" class="anatomy">
+  <section id="anatomia" class="anatomy">
     <div class="anatomy__inner">
-      <header class="section-head" data-reveal>
+      <header class="section-head">
         <p class="section-head__eyebrow">{{ site.anatomy.eyebrow }}</p>
         <h2 class="section-head__title">{{ site.anatomy.title }}</h2>
         <p class="section-head__text">{{ site.anatomy.text }}</p>
@@ -39,7 +36,7 @@ function sheetY(index: number) {
           viewBox="0 0 420 380"
           role="img"
           aria-label="Capas de un saco multicapa"
-          data-reveal
+         
         >
           <g
             v-for="{ layer, i } in drawOrder"
@@ -56,7 +53,7 @@ function sheetY(index: number) {
           </g>
         </svg>
 
-        <div class="anatomy__panel" data-reveal>
+        <div class="anatomy__panel">
           <ol class="anatomy__list">
             <li v-for="(layer, i) in layers" :key="layer.id">
               <button

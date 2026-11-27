@@ -2,12 +2,9 @@
 import { computed, ref } from 'vue'
 import { site } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
-import { useReveal } from '@/composables/useReveal'
 import SackBlueprint from './SackBlueprint.vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 
 const { products } = useCatalog()
 
@@ -34,15 +31,15 @@ const legend = [
 </script>
 
 <template>
-  <section id="planos" ref="root" class="blueprint">
+  <section id="planos" class="blueprint">
     <div class="blueprint__inner">
-      <header class="section-head" data-reveal>
+      <header class="section-head">
         <p class="section-head__eyebrow">{{ site.blueprint.eyebrow }}</p>
         <h2 class="section-head__title">{{ site.blueprint.title }}</h2>
         <p class="section-head__text">{{ site.blueprint.text }}</p>
       </header>
 
-      <div class="blueprint__tabs" role="tablist" aria-label="Tipo de saco" data-reveal>
+      <div class="blueprint__tabs" role="tablist" aria-label="Tipo de saco">
         <button
           v-for="t in tabs"
           :key="t.slug"
@@ -57,7 +54,7 @@ const legend = [
       </div>
 
       <div v-if="tab" class="blueprint__body">
-        <div class="blueprint__sheet" data-reveal>
+        <div class="blueprint__sheet">
           <Transition name="fade" mode="out-in">
             <SackBlueprint
               :key="tab.slug"
@@ -68,7 +65,7 @@ const legend = [
           </Transition>
         </div>
 
-        <aside class="blueprint__legend" data-reveal>
+        <aside class="blueprint__legend">
           <dl>
             <div
               v-for="item in legend"
@@ -149,10 +146,6 @@ const legend = [
     padding: 1rem;
     border-radius: $radius-md;
     background-color: $surface;
-    background-image:
-      linear-gradient(rgba($forest, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba($forest, 0.05) 1px, transparent 1px);
-    background-size: 16px 16px;
     border: 1px solid $line;
     box-shadow: $shadow-sm;
   }

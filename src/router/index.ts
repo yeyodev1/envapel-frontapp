@@ -108,7 +108,7 @@ const router = createRouter({
     if (savedPosition) return savedPosition
     if (to.hash) {
       const el = await waitFor(to.hash)
-      if (el) return { el: to.hash, top: 72, behavior: from.name === to.name ? 'smooth' : 'auto' }
+      if (el) return { el: to.hash, top: 110, behavior: from.name === to.name ? 'smooth' : 'auto' }
     }
     return { left: 0, top: 0 }
   },

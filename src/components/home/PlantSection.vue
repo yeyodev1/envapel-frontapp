@@ -1,19 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { site } from '@/config/site'
 import { processSteps } from '@/config/catalog'
-import { useReveal } from '@/composables/useReveal'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 </script>
 
 <template>
-  <section id="planta" ref="root" class="plant">
+  <section id="planta" class="plant">
     <div class="plant__inner">
       <div class="plant__top">
-        <header class="section-head" data-reveal>
+        <header class="section-head">
           <p class="section-head__eyebrow">{{ site.plant.eyebrow }}</p>
           <h2 class="section-head__title">{{ site.plant.title }}</h2>
           <p class="section-head__text">{{ site.plant.text }}</p>
@@ -24,7 +20,7 @@ useReveal(root)
           </ul>
         </header>
 
-        <aside class="cert" data-reveal>
+        <aside class="cert">
           <div class="cert__seal" aria-hidden="true">
             <svg viewBox="0 0 120 120">
               <defs>
@@ -47,10 +43,10 @@ useReveal(root)
       </div>
 
       <div id="proceso" class="process">
-        <p class="section-head__eyebrow" data-reveal>{{ site.process.eyebrow }}</p>
-        <h3 class="process__title" data-reveal>{{ site.process.title }}</h3>
+        <p class="section-head__eyebrow">{{ site.process.eyebrow }}</p>
+        <h3 class="process__title">{{ site.process.title }}</h3>
         <ol class="process__list">
-          <li v-for="step in processSteps" :key="step.n" class="step" data-reveal="card">
+          <li v-for="step in processSteps" :key="step.n" class="step">
             <span class="step__n">{{ step.n }}</span>
             <h4 class="step__title">{{ step.title }}</h4>
             <p class="step__text">{{ step.text }}</p>

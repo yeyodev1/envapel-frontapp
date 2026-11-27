@@ -5,11 +5,9 @@ import TheHeader from '@/layout/TheHeader.vue'
 import TheFooter from '@/layout/TheFooter.vue'
 import ToastList from '@/components/ui/ToastList.vue'
 import WhatsAppFloat from '@/components/WhatsAppFloat.vue'
-import { usePageTransition } from '@/composables/usePageTransition'
 import { useCatalog } from '@/composables/useCatalog'
 import { useUserStore } from '@/stores/user'
 
-const { onLeave, onEnter } = usePageTransition()
 const route = useRoute()
 const router = useRouter()
 const user = useUserStore()
@@ -35,9 +33,7 @@ onBeforeUnmount(() => window.removeEventListener('auth:token-expired', onExpired
     <TheHeader v-if="!isAdmin" />
     <main class="app__main">
       <RouterView v-slot="{ Component, route: r }">
-        <Transition mode="out-in" :css="false" @leave="onLeave" @enter="onEnter">
-          <component :is="Component" :key="r.path" />
-        </Transition>
+        <component :is="Component" :key="r.path" />
       </RouterView>
     </main>
     <TheFooter v-if="!isAdmin" />

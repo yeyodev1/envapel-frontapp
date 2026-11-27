@@ -1,24 +1,20 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { site, whatsappLink } from '@/config/site'
 import { industries } from '@/config/catalog'
-import { useReveal } from '@/composables/useReveal'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 </script>
 
 <template>
-  <section id="industrias" ref="root" class="industries">
+  <section id="industrias" class="industries">
     <div class="industries__inner">
-      <header class="section-head" data-reveal>
+      <header class="section-head">
         <p class="section-head__eyebrow">{{ site.industries.eyebrow }}</p>
         <h2 class="section-head__title">{{ site.industries.title }}</h2>
       </header>
 
       <ul class="industries__list">
-        <li v-for="item in industries" :key="item.name" data-reveal="card">
+        <li v-for="item in industries" :key="item.name">
           <a
             class="industry"
             :href="whatsappLink(`Hola Envapel, necesito sacos para ${item.name.toLowerCase()}.`)"
@@ -35,7 +31,7 @@ useReveal(root)
         </li>
       </ul>
 
-      <RouterLink to="/aplicaciones" class="industries__more" data-reveal>
+      <RouterLink to="/aplicaciones" class="industries__more">
         Ver todos los sectores de aplicación <BaseIcon name="arrow-right" />
       </RouterLink>
     </div>

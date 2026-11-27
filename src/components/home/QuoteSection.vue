@@ -1,29 +1,25 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { site, whatsappLink } from '@/config/site'
 import { useCatalog } from '@/composables/useCatalog'
 import { monthlyOptions, printOptions, useQuote } from '@/composables/useQuote'
-import { useReveal } from '@/composables/useReveal'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 
 const { products } = useCatalog()
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 
 const { form, canSend, previewHtml, send } = useQuote()
 </script>
 
 <template>
-  <section id="cotizar" ref="root" class="quote">
+  <section id="cotizar" class="quote">
     <div class="quote__inner">
-      <header class="section-head" data-reveal>
+      <header class="section-head">
         <p class="section-head__eyebrow">{{ site.quote.eyebrow }}</p>
         <h2 class="section-head__title">{{ site.quote.title }}</h2>
         <p class="section-head__text">{{ site.quote.text }}</p>
       </header>
 
       <div class="quote__body">
-        <form class="quote__form" data-reveal @submit.prevent="send">
+        <form class="quote__form" @submit.prevent="send">
           <div class="quote__row">
             <div class="field">
               <label for="q-name">Nombre *</label>
@@ -91,7 +87,7 @@ const { form, canSend, previewHtml, send } = useQuote()
           </button>
         </form>
 
-        <aside class="quote__side" data-reveal>
+        <aside class="quote__side">
           <div class="chat">
             <div class="chat__head">
               <img src="/favicon.svg" alt="" width="36" height="24" />

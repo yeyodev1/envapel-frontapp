@@ -3,18 +3,14 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import gsap from 'gsap'
 import { site } from '@/config/site'
 import { faqs } from '@/config/catalog'
-import { useReveal } from '@/composables/useReveal'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
-
-const root = ref<HTMLElement | null>(null)
-useReveal(root)
 
 const open = ref<number | null>(0)
 
 // GSAP anima hasta height: 'auto' midiendo el contenido real; al terminar
 // limpia el inline y manda la clase --open. Así no hay alturas mágicas.
 watch(open, (next, prev) => {
-  const panel = (i: number) => root.value?.querySelector<HTMLElement>(`#faq-a-${i}`)
+  const panel = (i: number) => document.querySelector<HTMLElement>(`#faq-a-${i}`)
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const duration = reduce ? 0 : 0.45
 
@@ -66,9 +62,9 @@ onBeforeUnmount(() => script?.remove())
 </script>
 
 <template>
-  <section id="preguntas" ref="root" class="faq">
+  <section id="preguntas" class="faq">
     <div class="faq__inner">
-      <header class="section-head" data-reveal>
+      <header class="section-head">
         <p class="section-head__eyebrow">{{ site.faq.eyebrow }}</p>
         <h2 class="section-head__title">{{ site.faq.title }}</h2>
       </header>
@@ -79,7 +75,7 @@ onBeforeUnmount(() => script?.remove())
           :key="item.q"
           class="qa"
           :class="{ 'qa--open': open === i }"
-          data-reveal
+         
         >
           <h3>
             <button
